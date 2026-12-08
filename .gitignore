@@ -1,0 +1,12 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# keep a local copy of real credentials out of git
+db.local.properties
+# real credentials live only in the root copies, which the app reads first
+/db.properties
+/app.properties

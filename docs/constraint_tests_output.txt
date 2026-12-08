@@ -1,0 +1,129 @@
+test
+C1 VALID  : client with a name is accepted
+test
+C2 INVALID: NULL CompanyName -> expect ERROR 1048 (NOT NULL)
+--------------
+INSERT INTO Client (CompanyName) VALUES (NULL)
+--------------
+
+ERROR 1048 (23000) at line 17: Column 'CompanyName' cannot be null
+test
+C3 INVALID: blank CompanyName -> expect ERROR 3819 (MySQL) or 4025 (MariaDB) (chk_client_name)
+--------------
+INSERT INTO Client (CompanyName) VALUES ('   ')
+--------------
+
+ERROR 4025 (23000) at line 19: CONSTRAINT `chk_client_name` failed for `CyberSentinelDB`.`Client`
+test
+L1 VALID  : Status omitted -> DEFAULT Active is applied
+SourceName	default_status
+verify-fw-99	Active
+test
+L2 INVALID: Status Broken -> expect ERROR 3819 (MySQL) or 4025 (MariaDB) (chk_logsource_status)
+--------------
+INSERT INTO LogSource (ClientID, SourceName, SourceType, Status) VALUES (1, 'verify-fw-98', 'Firewall', 'Broken')
+--------------
+
+ERROR 4025 (23000) at line 26: CONSTRAINT `chk_logsource_status` failed for `CyberSentinelDB`.`LogSource`
+test
+L3 INVALID: ClientID 9999 does not exist -> expect ERROR 1452 (fk_logsource_client)
+--------------
+INSERT INTO LogSource (ClientID, SourceName, SourceType) VALUES (9999, 'verify-fw-97', 'Firewall')
+--------------
+
+ERROR 1452 (23000) at line 28: Cannot add or update a child row: a foreign key constraint fails (`CyberSentinelDB`.`LogSource`, CONSTRAINT `fk_logsource_client` FOREIGN KEY (`ClientID`) REFERENCES `Client` (`ClientID`))
+test
+A1 VALID  : new unique email accepted
+test
+A2 INVALID: duplicate email -> expect ERROR 1062 (uq_analyst_email)
+--------------
+INSERT INTO Analyst (FirstName, LastName, Email) VALUES ('Dup', 'Analyst', 'arjun.mehta@aegiscyber.com')
+--------------
+
+ERROR 1062 (23000) at line 34: Duplicate entry 'arjun.mehta@aegiscyber.com' for key 'uq_analyst_email'
+test
+A3 INVALID: malformed email -> expect ERROR 3819 (MySQL) or 4025 (MariaDB) (chk_analyst_email)
+--------------
+INSERT INTO Analyst (FirstName, LastName, Email) VALUES ('Bad', 'Email', 'not-an-email')
+--------------
+
+ERROR 4025 (23000) at line 36: CONSTRAINT `chk_analyst_email` failed for `CyberSentinelDB`.`Analyst`
+test
+E1 VALID  : event for an existing source with a known severity
+test
+E2 INVALID: Severity Extreme -> expect ERROR 3819 (MySQL) or 4025 (MariaDB) (chk_event_severity)
+--------------
+INSERT INTO SecurityEvent (SourceID, EventType, Severity, RawMessage, OccurredAt)
+VALUES (1, 'HEARTBEAT', 'Extreme', 'bad severity', NOW(6))
+--------------
+
+ERROR 4025 (23000) at line 43: CONSTRAINT `chk_event_severity` failed for `CyberSentinelDB`.`SecurityEvent`
+test
+E3 INVALID: SourceID 9999 does not exist -> expect ERROR 1452 (fk_event_source)
+--------------
+INSERT INTO SecurityEvent (SourceID, EventType, Severity, RawMessage, OccurredAt)
+VALUES (9999, 'HEARTBEAT', 'Low', 'orphan event', NOW(6))
+--------------
+
+ERROR 1452 (23000) at line 46: Cannot add or update a child row: a foreign key constraint fails (`CyberSentinelDB`.`SecurityEvent`, CONSTRAINT `fk_event_source` FOREIGN KEY (`SourceID`) REFERENCES `LogSource` (`SourceID`))
+test
+R1 VALID  : Active omitted -> DEFAULT TRUE is applied
+RuleName	default_active
+Verification Rule	1
+test
+R2 INVALID: WindowSeconds 0 -> expect ERROR 3819 (MySQL) or 4025 (MariaDB) (chk_rule_window)
+--------------
+INSERT INTO CorrelationRule (RuleName, PatternDescription, WindowSeconds)
+VALUES ('Zero Window Rule', 'THRESHOLD: 3 x TEST_EVENT', 0)
+--------------
+
+ERROR 4025 (23000) at line 55: CONSTRAINT `chk_rule_window` failed for `CyberSentinelDB`.`CorrelationRule`
+test
+R3 INVALID: duplicate RuleName -> expect ERROR 1062 (uq_rule_name)
+--------------
+INSERT INTO CorrelationRule (RuleName, PatternDescription, WindowSeconds)
+VALUES ('Brute Force Login', 'THRESHOLD: 5 x LOGIN_FAILED', 60)
+--------------
+
+ERROR 1062 (23000) at line 58: Duplicate entry 'Brute Force Login' for key 'uq_rule_name'
+test
+I1 VALID  : Status and RaisedAt omitted -> DEFAULT Open and current time
+IncidentID	default_status	default_raised_at
+15	Open	2026-11-18 10:35:30.696381
+test
+I2 INVALID: Status Pending -> expect ERROR 3819 (MySQL) or 4025 (MariaDB) (chk_incident_status)
+--------------
+INSERT INTO Incident (ClientID, RuleID, Severity, Status) VALUES (1, 1, 'High', 'Pending')
+--------------
+
+ERROR 4025 (23000) at line 67: CONSTRAINT `chk_incident_status` failed for `CyberSentinelDB`.`Incident`
+test
+I3 INVALID: RuleID 9999 -> expect ERROR 1452 (fk_incident_rule)
+--------------
+INSERT INTO Incident (ClientID, RuleID, Severity) VALUES (1, 9999, 'High')
+--------------
+
+ERROR 1452 (23000) at line 69: Cannot add or update a child row: a foreign key constraint fails (`CyberSentinelDB`.`Incident`, CONSTRAINT `fk_incident_rule` FOREIGN KEY (`RuleID`) REFERENCES `CorrelationRule` (`RuleID`))
+test
+I4 INVALID: AssignedAnalystID 9999 -> expect ERROR 1452 (fk_incident_analyst)
+--------------
+INSERT INTO Incident (ClientID, RuleID, Severity, AssignedAnalystID) VALUES (1, 1, 'High', 9999)
+--------------
+
+ERROR 1452 (23000) at line 71: Cannot add or update a child row: a foreign key constraint fails (`CyberSentinelDB`.`Incident`, CONSTRAINT `fk_incident_analyst` FOREIGN KEY (`AssignedAnalystID`) REFERENCES `Analyst` (`AnalystID`))
+test
+I5 INVALID: ClientID 9999 -> expect ERROR 1452 (fk_incident_client)
+--------------
+INSERT INTO Incident (ClientID, RuleID, Severity) VALUES (9999, 1, 'High')
+--------------
+
+ERROR 1452 (23000) at line 73: Cannot add or update a child row: a foreign key constraint fails (`CyberSentinelDB`.`Incident`, CONSTRAINT `fk_incident_client` FOREIGN KEY (`ClientID`) REFERENCES `Client` (`ClientID`))
+test
+D1 INVALID: delete a client that still has log sources -> expect ERROR 1451
+--------------
+DELETE FROM Client WHERE ClientID = 1
+--------------
+
+ERROR 1451 (23000) at line 77: Cannot delete or update a parent row: a foreign key constraint fails (`CyberSentinelDB`.`Incident`, CONSTRAINT `fk_incident_client` FOREIGN KEY (`ClientID`) REFERENCES `Client` (`ClientID`))
+test
+Verification finished - all changes rolled back

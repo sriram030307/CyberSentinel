@@ -1,0 +1,74 @@
+digraph CyberSentinelDB {
+  graph [rankdir=LR, splines=spline, nodesep=0.7, ranksep=1.1, fontname="Helvetica", bgcolor="white",
+         label="CyberSentinelDB - Entity Relationship Diagram", labelloc=t, fontsize=20];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444", arrowhead=crow, arrowtail=tee, dir=both];
+
+  Client [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#1f4e79"><font color="white"><b>Client</b></font></td></tr>
+      <tr><td align="left"><b>PK</b> ClientID INT AI</td></tr>
+      <tr><td align="left">CompanyName VARCHAR(100) NN</td></tr>
+    </table>>];
+
+  LogSource [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#1f4e79"><font color="white"><b>LogSource</b></font></td></tr>
+      <tr><td align="left"><b>PK</b> SourceID INT AI</td></tr>
+      <tr><td align="left"><b>FK</b> ClientID INT NN</td></tr>
+      <tr><td align="left">SourceName VARCHAR(100)</td></tr>
+      <tr><td align="left">SourceType VARCHAR(30)</td></tr>
+      <tr><td align="left">Status VARCHAR(20) DEFAULT 'Active'<br/>CHECK Active|Offline|Suppressed</td></tr>
+      <tr><td align="left"><i>StatusReason VARCHAR(200) (ext.)</i></td></tr>
+    </table>>];
+
+  Analyst [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#1f4e79"><font color="white"><b>Analyst</b></font></td></tr>
+      <tr><td align="left"><b>PK</b> AnalystID INT AI</td></tr>
+      <tr><td align="left">FirstName VARCHAR(50)</td></tr>
+      <tr><td align="left">LastName VARCHAR(50)</td></tr>
+      <tr><td align="left">Email VARCHAR(100) <b>UNIQUE</b></td></tr>
+    </table>>];
+
+  SecurityEvent [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#7a1f1f"><font color="white"><b>SecurityEvent</b></font></td></tr>
+      <tr><td align="left"><b>PK</b> EventID BIGINT AI</td></tr>
+      <tr><td align="left"><b>FK</b> SourceID INT NN</td></tr>
+      <tr><td align="left">EventType VARCHAR(50)</td></tr>
+      <tr><td align="left">Severity VARCHAR(20)<br/>CHECK Low|Medium|High|Critical</td></tr>
+      <tr><td align="left">RawMessage VARCHAR(500)</td></tr>
+      <tr><td align="left">OccurredAt DATETIME(6)</td></tr>
+      <tr><td align="left"><b>IDX</b> (SourceID, OccurredAt)</td></tr>
+    </table>>];
+
+  CorrelationRule [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#1f4e79"><font color="white"><b>CorrelationRule</b></font></td></tr>
+      <tr><td align="left"><b>PK</b> RuleID INT AI</td></tr>
+      <tr><td align="left">RuleName VARCHAR(100) <b>UNIQUE</b></td></tr>
+      <tr><td align="left">PatternDescription VARCHAR(300)</td></tr>
+      <tr><td align="left">WindowSeconds INT CHECK &gt; 0</td></tr>
+      <tr><td align="left">Active BOOLEAN DEFAULT TRUE</td></tr>
+    </table>>];
+
+  Incident [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#1f4e79"><font color="white"><b>Incident</b></font></td></tr>
+      <tr><td align="left"><b>PK</b> IncidentID INT AI</td></tr>
+      <tr><td align="left"><b>FK</b> ClientID INT NN</td></tr>
+      <tr><td align="left"><b>FK</b> RuleID INT NN</td></tr>
+      <tr><td align="left">Severity VARCHAR(20) CHECK</td></tr>
+      <tr><td align="left">RaisedAt DATETIME(6) DEFAULT NOW</td></tr>
+      <tr><td align="left">Status VARCHAR(20) DEFAULT 'Open'<br/>CHECK Open|Assigned|Closed</td></tr>
+      <tr><td align="left"><b>FK</b> AssignedAnalystID INT NULL</td></tr>
+      <tr><td align="left"><i>ResolutionNotes VARCHAR(500) (ext.)</i></td></tr>
+    </table>>];
+
+  Client -> LogSource         [label=" 1 : N  owns "];
+  LogSource -> SecurityEvent  [label=" 1 : N  emits "];
+  Client -> Incident          [label=" 1 : N  has "];
+  CorrelationRule -> Incident [label=" 1 : N  triggers "];
+  Analyst -> Incident         [label=" 1 : N  assigned to ", arrowtail=odot];
+}
