@@ -1,0 +1,366 @@
+
+=== CyberSentinel SOC Dashboard ===   2026-11-18 16:04:06   uptime 00:00:00   [MySQL]
+------------------------------------------------------------------------------------------------
+Throughput :       20.2 events/s   Total ingested: 2   Rejected: 0   Queue backlog: 0
+Sources    : 17 active / 2 offline / 1 suppressed   Producers: 17   Attacks injected: 0   Incidents raised live: 0
+Latency    : attack -> incident  last 0.0 ms   avg 0.0 ms   p99 0.0 ms   max 0.0 ms   (target < 10,000 ms, n=0)
+------------------------------------------------------------------------------------------------
+CLIENT                         OPEN INC     EVENTS/S   TOTAL EVENTS
+Northwind Logistics                   1          0.0              0
+Kaveri Fintech                        1          0.0              0
+Meridian Insurance                    1          0.0              0
+Sahyadri Pharma                       1          0.0              0
+Coastal Freight Lines                 1          0.0              0
+Vertex Manufacturing                  1          0.0              1
+Lumen EduTech                         1          0.0              0
+Bluepeak Healthcare                   0          0.0              0
+Orion Retail Group                    0          0.0              0
+Harbor Energy                         0          0.0              3
+------------------------------------------------------------------------------------------------
+5 MOST RECENT INCIDENTS
+ID     CLIENT                 RULE                         SEVERITY  STATUS    RAISED    UNACKNOWLEDGED
+6      Lumen EduTech          Lateral Movement             High      Assigned  22:24:51  ack'd by analyst 4
+5      Vertex Manufacturing   Data Exfiltration Chain      Critical  Open      22:15:01  17:49:05
+4      Sahyadri Pharma        Malware Beaconing            High      Assigned  22:01:00  ack'd by analyst 2
+2      Kaveri Fintech         Recon to Exploit             Critical  Open      21:14:01  18:50:05
+1      Northwind Logistics    Credential Compromise Chain  Critical  Assigned  21:01:16  ack'd by analyst 1
+------------------------------------------------------------------------------------------------
+ON-CALL PAGING (Critical incidents)
+  (no pages yet)
+------------------------------------------------------------------------------------------------
+Press ENTER for the menu (assign / close an incident and more). Refreshes every 3 s.
+
+=== CyberSentinel SOC Dashboard ===   2026-11-18 16:04:09   uptime 00:00:03   [MySQL]
+------------------------------------------------------------------------------------------------
+Throughput :       82.3 events/s   Total ingested: 248   Rejected: 0   Queue backlog: 0
+Sources    : 17 active / 2 offline / 1 suppressed   Producers: 17   Attacks injected: 0   Incidents raised live: 0
+Latency    : attack -> incident  last 0.0 ms   avg 0.0 ms   p99 0.0 ms   max 0.0 ms   (target < 10,000 ms, n=0)
+------------------------------------------------------------------------------------------------
+CLIENT                         OPEN INC     EVENTS/S   TOTAL EVENTS
+Northwind Logistics                   1         11.7             35
+Vertex Manufacturing                  1          9.4             29
+Lumen EduTech                         1          9.0             27
+Sahyadri Pharma                       1          7.7             23
+Coastal Freight Lines                 1          7.7             23
+Kaveri Fintech                        1          5.4             16
+Meridian Insurance                    1          3.7             11
+Harbor Energy                         0          9.4             31
+Bluepeak Healthcare                   0          9.0             27
+Orion Retail Group                    0          9.0             27
+------------------------------------------------------------------------------------------------
+5 MOST RECENT INCIDENTS
+ID     CLIENT                 RULE                         SEVERITY  STATUS    RAISED    UNACKNOWLEDGED
+6      Lumen EduTech          Lateral Movement             High      Assigned  22:24:51  ack'd by analyst 4
+5      Vertex Manufacturing   Data Exfiltration Chain      Critical  Open      22:15:01  17:49:08
+4      Sahyadri Pharma        Malware Beaconing            High      Assigned  22:01:00  ack'd by analyst 2
+2      Kaveri Fintech         Recon to Exploit             Critical  Open      21:14:01  18:50:08
+1      Northwind Logistics    Credential Compromise Chain  Critical  Assigned  21:01:16  ack'd by analyst 1
+------------------------------------------------------------------------------------------------
+ON-CALL PAGING (Critical incidents)
+  (no pages yet)
+------------------------------------------------------------------------------------------------
+Press ENTER for the menu (assign / close an incident and more). Refreshes every 3 s.
+
+=== CyberSentinel SOC Dashboard ===   2026-11-18 16:04:12   uptime 00:00:06   [MySQL]
+------------------------------------------------------------------------------------------------
+Throughput :       83.0 events/s   Total ingested: 497   Rejected: 0   Queue backlog: 0
+Sources    : 17 active / 2 offline / 1 suppressed   Producers: 17   Attacks injected: 2   Incidents raised live: 2
+Latency    : attack -> incident  last 2.6 ms   avg 2.4 ms   p99 2.6 ms   max 2.6 ms   (target < 10,000 ms, n=2)
+------------------------------------------------------------------------------------------------
+CLIENT                         OPEN INC     EVENTS/S   TOTAL EVENTS
+Lumen EduTech                         2         15.3             73
+Northwind Logistics                   1         12.3             72
+Bluepeak Healthcare                   1          9.7             56
+Vertex Manufacturing                  1          9.0             56
+Kaveri Fintech                        1          4.3             29
+Meridian Insurance                    1          4.0             23
+Sahyadri Pharma                       1          3.7             34
+Coastal Freight Lines                 1          3.0             32
+Orion Retail Group                    0         12.3             64
+Harbor Energy                         0          9.0             58
+------------------------------------------------------------------------------------------------
+5 MOST RECENT INCIDENTS
+ID     CLIENT                 RULE                         SEVERITY  STATUS    RAISED    UNACKNOWLEDGED
+14     Bluepeak Healthcare    Recon to Exploit             Critical  Assigned  16:04:11  ack'd by analyst 1
+13     Lumen EduTech          Malware Beaconing            High      Open      16:04:11  00:00:01
+6      Lumen EduTech          Lateral Movement             High      Assigned  22:24:51  ack'd by analyst 4
+5      Vertex Manufacturing   Data Exfiltration Chain      Critical  Open      22:15:01  17:49:11
+4      Sahyadri Pharma        Malware Beaconing            High      Assigned  22:01:00  ack'd by analyst 2
+------------------------------------------------------------------------------------------------
+ON-CALL PAGING (Critical incidents)
+  16:04:12  #14 paged Arjun Mehta via SMS,Email(ack),Slack -> ACK
+------------------------------------------------------------------------------------------------
+Press ENTER for the menu (assign / close an incident and more). Refreshes every 3 s.
+
+=== CyberSentinel SOC Dashboard ===   2026-11-18 16:04:15   uptime 00:00:09   [MySQL]
+------------------------------------------------------------------------------------------------
+Throughput :      105.7 events/s   Total ingested: 814   Rejected: 0   Queue backlog: 0
+Sources    : 17 active / 2 offline / 1 suppressed   Producers: 17   Attacks injected: 4   Incidents raised live: 3
+Latency    : attack -> incident  last 2.8 ms   avg 2.5 ms   p99 2.8 ms   max 2.8 ms   (target < 10,000 ms, n=3)
+------------------------------------------------------------------------------------------------
+CLIENT                         OPEN INC     EVENTS/S   TOTAL EVENTS
+Sahyadri Pharma                       2         27.6            117
+Lumen EduTech                         2         13.3            113
+Northwind Logistics                   1          9.7            101
+Vertex Manufacturing                  1          9.7             85
+Bluepeak Healthcare                   1          9.0             83
+Meridian Insurance                    1          6.0             41
+Kaveri Fintech                        1          5.7             46
+Coastal Freight Lines                 1          4.3             45
+Harbor Energy                         0         10.7             90
+Orion Retail Group                    0          9.7             93
+------------------------------------------------------------------------------------------------
+5 MOST RECENT INCIDENTS
+ID     CLIENT                 RULE                         SEVERITY  STATUS    RAISED    UNACKNOWLEDGED
+15     Sahyadri Pharma        Firewall Deny Flood          Critical  Assigned  16:04:13  ack'd by analyst 1
+14     Bluepeak Healthcare    Recon to Exploit             Critical  Assigned  16:04:11  ack'd by analyst 1
+13     Lumen EduTech          Malware Beaconing            High      Open      16:04:11  00:00:04
+6      Lumen EduTech          Lateral Movement             High      Assigned  22:24:51  ack'd by analyst 4
+5      Vertex Manufacturing   Data Exfiltration Chain      Critical  Open      22:15:01  17:49:14
+------------------------------------------------------------------------------------------------
+ON-CALL PAGING (Critical incidents)
+  16:04:14  #15 paged Arjun Mehta via SMS(ack),Email,Slack(ack) -> ACK
+  16:04:12  #14 paged Arjun Mehta via SMS,Email(ack),Slack -> ACK
+------------------------------------------------------------------------------------------------
+Press ENTER for the menu (assign / close an incident and more). Refreshes every 3 s.
+
+=== CyberSentinel SOC Dashboard ===   2026-11-18 16:04:18   uptime 00:00:12   [MySQL]
+------------------------------------------------------------------------------------------------
+Throughput :       93.4 events/s   Total ingested: 1,094   Rejected: 0   Queue backlog: 0
+Sources    : 16 active / 3 offline / 1 suppressed   Producers: 17   Attacks injected: 5   Incidents raised live: 4
+Latency    : attack -> incident  last 2.1 ms   avg 2.4 ms   p99 2.8 ms   max 2.8 ms   (target < 10,000 ms, n=4)
+------------------------------------------------------------------------------------------------
+CLIENT                         OPEN INC     EVENTS/S   TOTAL EVENTS
+Lumen EduTech                         3         12.0            149
+Sahyadri Pharma                       2         12.0            153
+Kaveri Fintech                        2          2.7             54
+Northwind Logistics                   1         13.7            142
+Bluepeak Healthcare                   1          9.7            112
+Vertex Manufacturing                  1          9.4            113
+Meridian Insurance                    1          8.4             66
+Coastal Freight Lines                 1          5.3             61
+Harbor Energy                         0         10.4            121
+Orion Retail Group                    0         10.0            123
+------------------------------------------------------------------------------------------------
+5 MOST RECENT INCIDENTS
+ID     CLIENT                 RULE                         SEVERITY  STATUS    RAISED    UNACKNOWLEDGED
+17     Kaveri Fintech         Log Source Silent            Low       Open      16:04:16  00:00:02
+16     Lumen EduTech          Recon to Exploit             Critical  Assigned  16:04:16  ack'd by analyst 1
+15     Sahyadri Pharma        Firewall Deny Flood          Critical  Assigned  16:04:13  ack'd by analyst 1
+14     Bluepeak Healthcare    Recon to Exploit             Critical  Assigned  16:04:11  ack'd by analyst 1
+13     Lumen EduTech          Malware Beaconing            High      Open      16:04:11  00:00:07
+------------------------------------------------------------------------------------------------
+ON-CALL PAGING (Critical incidents)
+  16:04:16  #16 paged Arjun Mehta via SMS(ack),Email(ack),Slack(ack) -> ACK
+  16:04:14  #15 paged Arjun Mehta via SMS(ack),Email,Slack(ack) -> ACK
+  16:04:12  #14 paged Arjun Mehta via SMS,Email(ack),Slack -> ACK
+------------------------------------------------------------------------------------------------
+Press ENTER for the menu (assign / close an incident and more). Refreshes every 3 s.
+
+=== CyberSentinel SOC Dashboard ===   2026-11-18 16:04:21   uptime 00:00:15   [MySQL]
+------------------------------------------------------------------------------------------------
+Throughput :       87.3 events/s   Total ingested: 1,356   Rejected: 0   Queue backlog: 0
+Sources    : 16 active / 3 offline / 1 suppressed   Producers: 17   Attacks injected: 8   Incidents raised live: 7
+Latency    : attack -> incident  last 1.3 ms   avg 2.1 ms   p99 2.8 ms   max 2.8 ms   (target < 10,000 ms, n=7)
+------------------------------------------------------------------------------------------------
+CLIENT                         OPEN INC     EVENTS/S   TOTAL EVENTS
+Bluepeak Healthcare                   3         14.3            155
+Lumen EduTech                         3          9.7            178
+Sahyadri Pharma                       2         10.3            184
+Kaveri Fintech                        2          6.0             72
+Northwind Logistics                   1         10.7            174
+Orion Retail Group                    1         10.3            154
+Vertex Manufacturing                  1          7.3            135
+Coastal Freight Lines                 1          6.0             79
+Meridian Insurance                    1          4.7             80
+Harbor Energy                         0          8.0            145
+------------------------------------------------------------------------------------------------
+5 MOST RECENT INCIDENTS
+ID     CLIENT                 RULE                         SEVERITY  STATUS    RAISED    UNACKNOWLEDGED
+20     Orion Retail Group     Brute Force Login            High      Open      16:04:20  00:00:01
+19     Bluepeak Healthcare    Data Exfiltration Chain      Critical  Assigned  16:04:20  ack'd by analyst 1
+18     Bluepeak Healthcare    Recon to Exploit             Critical  Assigned  16:04:19  ack'd by analyst 2
+17     Kaveri Fintech         Log Source Silent            Low       Open      16:04:16  00:00:05
+16     Lumen EduTech          Recon to Exploit             Critical  Assigned  16:04:16  ack'd by analyst 1
+------------------------------------------------------------------------------------------------
+ON-CALL PAGING (Critical incidents)
+  16:04:20  #19 paged Arjun Mehta via SMS(ack),Email,Slack -> ACK
+  16:04:20  #18 paged Priya Raman via SMS,Email,Slack(ack) -> ACK
+  16:04:20  #18 ESCALATING to secondary on-call
+  16:04:20  #18 paged Arjun Mehta via SMS,Email,Slack -> no ack
+  16:04:16  #16 paged Arjun Mehta via SMS(ack),Email(ack),Slack(ack) -> ACK
+  16:04:14  #15 paged Arjun Mehta via SMS(ack),Email,Slack(ack) -> ACK
+------------------------------------------------------------------------------------------------
+Press ENTER for the menu (assign / close an incident and more). Refreshes every 3 s.
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: Source ID: No rule matched the source's recent window - no incident raised.
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: Source ID: No rule matched the source's recent window - no incident raised.
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: Source ID: Source offline: Log source 9 (meridian-db-09) is offline; correlation cannot be evaluated
+  (reactivate it with option 5, or wait for it to send events again)
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: Incident ID: Analyst ID: Assigned: Incident{id=2, client=2, rule=3, severity=Critical, status=Assigned, analyst=5, raisedAt=2026-11-17T21:14:01.050}
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: Incident ID: Resolution notes: Closed: Incident{id=1, client=1, rule=2, severity=Critical, status=Closed, analyst=1, raisedAt=2026-11-17T21:01:16.200}
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: Source ID: Reason: Suppressed: LogSource{id=6, client=3, name='bluepeak-fw-06', type=Firewall, status=Suppressed, reason='Patch Tuesday scan'}
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: 
+-- Sources by status --
+  Active     15  [1, 2, 3, 5, 7, 8, 10, 11, 12, 13, 15, 16, 17, 19, 20]
+  Offline     3  [4, 9, 14]
+  Suppressed  2  [6, 18]
+-- Open incidents by severity --
+  Low       3
+  High      4
+  Critical  7
+-- Sources silent for more than 10 s --
+  LogSource{id=4, client=2, name='kaveri-db-04', type=Server, status=Offline, reason='No events received - marked offline by the silent-source sweep'}
+  LogSource{id=9, client=5, name='meridian-db-09', type=Server, status=Offline, reason='No events received for 300 seconds (silent-source sweep)'}
+  LogSource{id=14, client=7, name='coastal-db-14', type=Server, status=Offline, reason='No events received for 300 seconds (silent-source sweep)'}
+-- Top 5 most affected clients (open incidents) --
+  Bluepeak Healthcare          3
+  Lumen EduTech                3
+  Kaveri Fintech               2
+  Sahyadri Pharma              2
+  Orion Retail Group           1
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: 
+=== CyberSentinel SOC Dashboard ===   2026-11-18 16:04:22   uptime 00:00:15   [MySQL]
+------------------------------------------------------------------------------------------------
+Throughput :       87.6 events/s   Total ingested: 1,421   Rejected: 0   Queue backlog: 0
+Sources    : 15 active / 3 offline / 2 suppressed   Producers: 17   Attacks injected: 8   Incidents raised live: 7
+Latency    : attack -> incident  last 1.3 ms   avg 2.1 ms   p99 2.8 ms   max 2.8 ms   (target < 10,000 ms, n=7)
+------------------------------------------------------------------------------------------------
+CLIENT                         OPEN INC     EVENTS/S   TOTAL EVENTS
+Bluepeak Healthcare                   3         14.8            166
+Lumen EduTech                         3          9.4            185
+Sahyadri Pharma                       2         10.8            192
+Kaveri Fintech                        2          4.0             75
+Vertex Manufacturing                  1         10.8            143
+Coastal Freight Lines                 1          8.1             85
+Orion Retail Group                    1          5.4            158
+Meridian Insurance                    1          2.7             82
+Harbor Energy                         0         14.8            156
+Northwind Logistics                   0          6.7            179
+------------------------------------------------------------------------------------------------
+5 MOST RECENT INCIDENTS
+ID     CLIENT                 RULE                         SEVERITY  STATUS    RAISED    UNACKNOWLEDGED
+20     Orion Retail Group     Brute Force Login            High      Open      16:04:20  00:00:01
+19     Bluepeak Healthcare    Data Exfiltration Chain      Critical  Assigned  16:04:20  ack'd by analyst 1
+18     Bluepeak Healthcare    Recon to Exploit             Critical  Assigned  16:04:19  ack'd by analyst 2
+17     Kaveri Fintech         Log Source Silent            Low       Open      16:04:16  00:00:05
+16     Lumen EduTech          Recon to Exploit             Critical  Assigned  16:04:16  ack'd by analyst 1
+------------------------------------------------------------------------------------------------
+ON-CALL PAGING (Critical incidents)
+  16:04:20  #19 paged Arjun Mehta via SMS(ack),Email,Slack -> ACK
+  16:04:20  #18 paged Priya Raman via SMS,Email,Slack(ack) -> ACK
+  16:04:20  #18 ESCALATING to secondary on-call
+  16:04:20  #18 paged Arjun Mehta via SMS,Email,Slack -> no ack
+  16:04:16  #16 paged Arjun Mehta via SMS(ack),Email(ack),Slack(ack) -> ACK
+  16:04:14  #15 paged Arjun Mehta via SMS(ack),Email,Slack(ack) -> ACK
+------------------------------------------------------------------------------------------------
+Press ENTER for the menu (assign / close an incident and more). Refreshes every 3 s.
+
+=== CyberSentinel SOC Dashboard ===   2026-11-18 16:04:24   uptime 00:00:18   [MySQL]
+------------------------------------------------------------------------------------------------
+Throughput :       96.1 events/s   Total ingested: 1,638   Rejected: 0   Queue backlog: 0
+Sources    : 15 active / 3 offline / 2 suppressed   Producers: 17   Attacks injected: 8   Incidents raised live: 7
+Latency    : attack -> incident  last 1.3 ms   avg 2.1 ms   p99 2.8 ms   max 2.8 ms   (target < 10,000 ms, n=7)
+------------------------------------------------------------------------------------------------
+CLIENT                         OPEN INC     EVENTS/S   TOTAL EVENTS
+Bluepeak Healthcare                   3         10.6            190
+Lumen EduTech                         3          8.4            204
+Sahyadri Pharma                       2          9.3            213
+Kaveri Fintech                        2          5.3             87
+Orion Retail Group                    1         14.6            191
+Vertex Manufacturing                  1         12.0            170
+Coastal Freight Lines                 1          6.2             99
+Meridian Insurance                    1          4.4             92
+Harbor Energy                         0         12.8            185
+Northwind Logistics                   0         12.4            207
+------------------------------------------------------------------------------------------------
+5 MOST RECENT INCIDENTS
+ID     CLIENT                 RULE                         SEVERITY  STATUS    RAISED    UNACKNOWLEDGED
+20     Orion Retail Group     Brute Force Login            High      Open      16:04:20  00:00:04
+19     Bluepeak Healthcare    Data Exfiltration Chain      Critical  Assigned  16:04:20  ack'd by analyst 1
+18     Bluepeak Healthcare    Recon to Exploit             Critical  Assigned  16:04:19  ack'd by analyst 2
+17     Kaveri Fintech         Log Source Silent            Low       Open      16:04:16  00:00:08
+16     Lumen EduTech          Recon to Exploit             Critical  Assigned  16:04:16  ack'd by analyst 1
+------------------------------------------------------------------------------------------------
+ON-CALL PAGING (Critical incidents)
+  16:04:20  #19 paged Arjun Mehta via SMS(ack),Email,Slack -> ACK
+  16:04:20  #18 paged Priya Raman via SMS,Email,Slack(ack) -> ACK
+  16:04:20  #18 ESCALATING to secondary on-call
+  16:04:20  #18 paged Arjun Mehta via SMS,Email,Slack -> no ack
+  16:04:16  #16 paged Arjun Mehta via SMS(ack),Email(ack),Slack(ack) -> ACK
+  16:04:14  #15 paged Arjun Mehta via SMS(ack),Email,Slack(ack) -> ACK
+------------------------------------------------------------------------------------------------
+Press ENTER for the menu (assign / close an incident and more). Refreshes every 3 s.
+
+========== CyberSentinel Menu (pipeline keeps running) ==========
+ 1. Assign incident to analyst        6. Register a new log source
+ 2. Close incident                    7. Add / update a correlation rule
+ 3. Evaluate correlation for source   8. Analytics
+ 4. Suppress a log source             9. List incidents / analysts / sources / rules
+ 5. Reactivate a log source          10. Back to live dashboard
+ 0. Exit
+Choose an option: Shutting down - flushing buffered events ...
+Goodbye.

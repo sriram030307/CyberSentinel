@@ -1,0 +1,97 @@
+[TC10] sources=200 producers=200 events=50,638 in 10.0s -> 5,063 events/s
+[TC10] attacks completed=32 incidents raised=32 latency avg=0.20ms p99=1.86ms max=1.86ms
+?
+?? JUnit Platform Suite ?
+?? JUnit Jupiter ?
+?  ?? SilentSourceSweepTest ?
+?  ?  ?? suppressedSource_isNeverReportedSilent() ?
+?  ?  ?? offlineSource_isNotAlertedTwice() ?
+?  ?  ?? sourceSilentForLessThanFiveMinutes_isNotFlagged() ?
+?  ?  ?? TC04 - a source silent for 5 minutes is marked Offline and gets its own alert ?
+?  ?? CorrelationEngineTest ?
+?  ?  ?? TC03 - the same sequence spread beyond the window raises no incident ?
+?  ?  ?? suppressedSource_eventsArePersistedButRaiseNoIncident() ?
+?  ?  ?? latencyIsRecordedForEveryDetectedAttack() ?
+?  ?  ?? TC02 - a multi-stage attack inside the rule window raises an incident ?
+?  ?  ?? TC01 - a single benign event raises no incident ?
+?  ?  ?? incidentSeverity_isTheSeverityOfTheCompletingEvent() ?
+?  ?  ?? thresholdBurst_raisesExactlyOneIncidentPerBurst() ?
+?  ?  ?? eventsFromDifferentSources_doNotCombine() ?
+?  ?? AnalyticsTest ?
+?  ?  ?? TC08 - GetIncidentCountBySeverity: correct counts; empty input gives an empty ma... ?
+?  ?  ?? tc08_mostAffectedClients_emptyOrZeroTopN() ?
+?  ?  ?? getSourcesByStatus_filtersAndHandlesEmpty() ?
+?  ?  ?? TC08 - GetMostAffectedClients: ranking by open incidents, ties by client ID, clo... ?
+?  ?  ?? TC08 - GetSilentSources: stale and never-seen sources; suppressed ignored; empty... ?
+?  ?? ExceptionTest ?
+?  ?  ?? databaseException_keepsTheOriginalCause() ?
+?  ?  ?? closingAClosedIncident_isRejectedByTheDomainRule() ?
+?  ?  ?? assignToUnknownAnalyst_throwsAnalystNotFound_validOneDoesNot() ?
+?  ?  ?? tc06_evaluateActiveSource_doesNotThrow() ?
+?  ?  ?? TC05 - ingesting an event for an unknown source raises LogSourceNotFoundExceptio... ?
+?  ?  ?? closeUnknownIncident_throwsIncidentNotFound_validOneDoesNot() ?
+?  ?  ?? TC06 - evaluating an offline source raises LogSourceOfflineException (type and m... ?
+?  ?  ?? lookupOfUnknownSource_throwsLogSourceNotFound() ?
+?  ?  ?? tc05_ingestForKnownSource_doesNotThrow() ?
+?  ?? OnCallPagerTest ?
+?  ?  ?? noAckFromPrimary_escalatesToSecondary() ?
+?  ?  ?? nobodyAcknowledges_incidentStaysUnassigned() ?
+?  ?  ?? nonCriticalIncident_isNotPaged() ?
+?  ?  ?? criticalIncident_pagesAllChannelsConcurrently_andAssignsTheAcknowledger() ?
+?  ?? AggregationAndEntityTest ?
+?  ?  ?? entityRules_areEnforcedInSettersAndConstructors() ?
+?  ?  ?? entityDefaults_andNormalisation() ?
+?  ?  ?? concurrentAggregation_givesPerClientOpenIncidentsAndVolume() ?
+?  ?? ServiceMockTest ?
+?  ?  ?? TC09 - a detected attack is persisted exactly once through the mocked dao interf... ?
+?  ?  ?? benignTraffic_neverCallsRaiseIncident() ?
+?  ?  ?? eventRejectedByTheDao_isCountedAndNotCorrelated() ?
+?  ?? CyberSentinelServiceImplDbTest ?
+?  ?  ?? evaluateCorrelation_sampleAttack_raisesIncident_andSpreadSequenceDoesNot() ?
+?  ?  ?? suppressAndRegister_persist() ?
+?  ?  ?? silentSourceIncident_updatesSourceAndInsertsIncidentAtomically() ?
+?  ?  ?? ingestedEvents_areWrittenInBatches() ?
+?  ?  ?? tc06_evaluateOfflineSource_throwsWithTypeAndMessage() ?
+?  ?  ?? raiseAssignClose_roundTrip() ?
+?  ?  ?? tc05_ingestForUnknownSource_throws_knownSourceDoesNot() ?
+?  ?? LatencyLoadTest ?
+?  ?  ?? TC10 - 5,000 events/s across 200 sources: attack -> incident latency stays under... 10589 ms ?
+?  ?? PropertyUtilTest ?
+?  ?  ?? missingSetting_raisesDatabaseExceptionNamingTheKey() ?
+?  ?  ?? connectionString_isBuiltFromTheSettingsFile() ?
+?  ?? CorrelationRuleTest ?
+?     ?? sequenceOutOfOrder_doesNotMatch() ?
+?     ?? fromDefinition_rejectsUnknownPattern() ?
+?     ?? Data-driven threshold count boundary ?
+?     ?  ?? 3 failures within 60s -> fires = false ?
+?     ?  ?? 4 failures within 60s -> fires = false ?
+?     ?  ?? 5 failures within 60s -> fires = true ?
+?     ?  ?? 8 failures within 60s -> fires = true ?
+?     ?? TC07 - a mixed List<CorrelationRule> evaluates one stream, each rule with its ow... ?
+?     ?? Data-driven window boundary for a sequence rule (inclusive at exactly the window... ?
+?     ?  ?? last step 30s after the first, window 120s -> fires = true ?
+?     ?  ?? last step 119s after the first, window 120s -> fires = true ?
+?     ?  ?? last step 120s after the first, window 120s -> fires = true ?
+?     ?  ?? last step 121s after the first, window 120s -> fires = false ?
+?     ?  ?? last step 600s after the first, window 120s -> fires = false ?
+?     ?? inactiveRule_neverMatches() ?
+?     ?? sequenceRestartsFromALaterFirstStep_whenTheEarlierOneExpires() ?
+?     ?? incrementalState_firesOnTheCompletingEventOnly() ?
+?     ?? fromDefinition_buildsTheRightSubtypeFromAPattern() ?
+?     ?? sequenceWithNoiseBetweenSteps_stillMatches() ?
+?? JUnit Vintage ?
+
+Test run finished after 13195 ms
+[        16 containers found      ]
+[         0 containers skipped    ]
+[        16 containers started    ]
+[         0 containers aborted    ]
+[        16 containers successful ]
+[         0 containers failed     ]
+[        63 tests found           ]
+[         0 tests skipped         ]
+[        63 tests started         ]
+[         0 tests aborted         ]
+[        63 tests successful      ]
+[         0 tests failed          ]
+
