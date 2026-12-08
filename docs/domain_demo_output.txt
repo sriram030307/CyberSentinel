@@ -1,0 +1,40 @@
+=== CyberSentinel - Sprint 2 domain model demo (no database) ===
+
+Objects : Client{id=1, name='Northwind Logistics'}
+          LogSource{id=1, client=1, name='northwind-fw-01', type=Firewall, status=Active}
+          Analyst{id=1, name='Arjun Mehta', email=arjun.mehta@aegiscyber.com}
+
+Event stream: [LOGIN_FAILED, LOGIN_FAILED, LOGIN_FAILED, LOGIN_FAILED, LOGIN_FAILED, LOGIN_SUCCESS, DNS_QUERY, PRIV_ESCALATION]
+
+Evaluating a mixed List<CorrelationRule> - the caller never checks the subtype:
+  Threshold  Brute Force Login              THRESHOLD: 5 x LOGIN_FAILED                                            -> MATCH
+  Sequence   Credential Compromise Chain    SEQUENCE: LOGIN_FAILED -> LOGIN_SUCCESS -> PRIV_ESCALATION             -> MATCH
+  Sequence   Ransomware Precursor           SEQUENCE: SHADOW_COPY_DELETE -> MASS_FILE_RENAME                       -> no match
+  Silence    Log Source Silent              SILENCE: no events received from a log source within the window        -> no match
+
+Incremental evaluation (one state object per source, updated per event):
+  LOGIN_FAILED     -> -
+  LOGIN_FAILED     -> -
+  LOGIN_FAILED     -> -
+  LOGIN_FAILED     -> -
+  LOGIN_FAILED     -> -
+  LOGIN_SUCCESS    -> -
+  DNS_QUERY        -> -
+  PRIV_ESCALATION  -> RULE FIRED: Credential Compromise Chain
+
+Incident lifecycle:
+  raised    : Incident{id=1, client=1, rule=2, severity=Critical, status=Open, analyst=null, raisedAt=2026-11-17T21:00:43}  unacknowledged for 137s
+  assigned  : Incident{id=1, client=1, rule=2, severity=Critical, status=Assigned, analyst=1, raisedAt=2026-11-17T21:00:43}
+  closed    : Incident{id=1, client=1, rule=2, severity=Critical, status=Closed, analyst=1, raisedAt=2026-11-17T21:00:43}  notes='Account disabled, password reset, host isolated'
+  suppressed: LogSource{id=1, client=1, name='northwind-fw-01', type=Firewall, status=Suppressed, reason='Vulnerability scan window 21:00-23:00'}  canRaiseIncidents=false
+
+Rule violations caught by setters / constructors:
+  Analyst with invalid email     -> IllegalArgumentException: Email 'not-an-email' is not a valid address
+  Rule with zero-second window   -> IllegalArgumentException: WindowSeconds must be greater than zero
+  Sequence rule with one step    -> IllegalArgumentException: A sequence rule needs at least 2 steps
+  Event with no severity         -> IllegalArgumentException: Severity must not be null
+  Unknown rule pattern           -> IllegalArgumentException: Unknown rule pattern 'REGEX: .*' (expected SEQUENCE:, THRESHOLD: or SILENCE:)
+  Closing an incident twice      -> IllegalStateException: Incident 1 is already closed
+  Assigning a closed incident    -> IllegalStateException: Incident 1 is closed and cannot be assigned
+
+=== demo finished ===
